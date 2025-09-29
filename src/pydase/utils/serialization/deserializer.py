@@ -31,6 +31,7 @@ class Deserializer:
             "int": cls.deserialize_primitive,
             "float": cls.deserialize_primitive,
             "float64": cls.deserialize_primitive,
+            "ABCMeta": cls.deserialize_image,  # to handle pydase image type objects for ionizer
             "bool": cls.deserialize_primitive,
             "str": cls.deserialize_primitive,
             "NoneType": cls.deserialize_primitive,
@@ -160,6 +161,16 @@ class Deserializer:
             return type(serialized_object["name"], class_bases, class_attrs)  # type: ignore
 
         return create_proxy_class(serialized_object)()
+
+    @classmethod
+    def deserialize_image(cls, serialized_object: SerializedObject) -> Any:
+        return None
+        # import pydase.components
+
+        # for component_class in get_component_classes():
+        #     if issubclass(component_class, pydase.components.Image):
+        #         return component_class()
+        # raise ValueError("No Image subclass found")
 
 
 def loads(serialized_object: SerializedObject) -> Any:
